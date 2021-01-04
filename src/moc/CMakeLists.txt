@@ -71,6 +71,11 @@ add_flex_byacc_dependency(MyScanner MyParser)
 #    DEPENDS mocgen.cpp
 #    )
 
+set_source_files_properties(
+    ${TOOLS_IMPORTED_SRCS}
+    ${BYACC_MyParser_OUTPUTS}
+    ${FLEX_MyScanner_OUTPUTS}
+    PROPERTIES COMPILE_FLAGS -fno-sanitize=all)
 add_executable(moc-qt2
     ${TOOLS_IMPORTED_SRCS}
     ${BYACC_MyParser_OUTPUTS}
