@@ -1165,7 +1165,7 @@ void QFont::initFontInfo() const
         char *family;
         int slant_value;
         int weight_value;
-        int fixed_pitch;
+        int fixed_pitch = 0;
         XftPatternGetString (pattern, XFT_FAMILY, 0, &family);
         XftPatternGetInteger (pattern, XFT_SLANT, 0, &slant_value);
         XftPatternGetInteger (pattern, XFT_WEIGHT, 0, &weight_value);
