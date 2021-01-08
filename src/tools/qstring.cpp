@@ -14729,8 +14729,8 @@ int QString::compare( const QString& s ) const
 bool operator==( const QString &s1, const QString &s2 )
 {
     return (s1.length() == s2.length()) && s1.isNull() == s2.isNull() &&
-	   (memcmp((char*)s1.unicode(),(char*)s2.unicode(),
-		   s1.length()*sizeof(QChar)) ==0);
+	   ((s1.isNull() || (memcmp((char*)s1.unicode(),(char*)s2.unicode(),
+		   s1.length()*sizeof(QChar)) ==0)));
 }
 
 bool operator!=( const QString &s1, const QString &s2 )
