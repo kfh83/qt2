@@ -201,6 +201,7 @@ QByteArray unzipXPM( QString data, ulong& length )
 	length = data.length() * 5;
     QByteArray baunzip( length );
     ::uncompress( (uchar*) baunzip.data(), &length, (uchar*) ba, data.length()/2 );
+    delete[] ba;
     return baunzip;
 }
 
