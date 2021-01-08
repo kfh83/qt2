@@ -12901,6 +12901,10 @@ int QString::find( const QString& str, int index, bool cs ) const
       The hash value of a string is the sum of the cells of its
       QChars.
     */
+    if (isEmpty()) {
+        return -1;
+    }
+
     if ( index < 0 )
 	index += length();
     int lstr = str.length();
