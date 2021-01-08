@@ -529,7 +529,7 @@ QImage QImage::copy() const
     if ( !isNull() ) {
 	image.create( width(), height(), depth(), numColors(), bitOrder() );
 	memcpy( image.bits(), bits(), numBytes() );
-	memcpy( image.colorTable(), colorTable(), numColors()*sizeof(QRgb) );
+        if (numColors()) memcpy( image.colorTable(), colorTable(), numColors()*sizeof(QRgb) );
 	image.setAlphaBuffer(hasAlphaBuffer());
 	image.data->dpmx = dotsPerMeterX();
 	image.data->dpmy = dotsPerMeterY();
