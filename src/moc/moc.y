@@ -1260,7 +1260,7 @@ void replace( char *s, char c1, char c2 );
 int main( int argc, char **argv )
 {
     bool autoInclude = TRUE;
-    char *error	     = 0;
+    const char *error	     = 0;
     qtPath = "";
     for ( int n=1; n<argc && error==0; n++ ) {
 	QCString arg = argv[n];
@@ -2609,12 +2609,12 @@ int generateClassInfos()
 void generateClass()		      // generate C++ source code for a class
 {
     static int gen_count = 0;
-    char *hdr1 = "/****************************************************************************\n"
+    const char *hdr1 = "/****************************************************************************\n"
 		 "** %s meta object code from reading C++ file '%s'\n**\n";
-    char *hdr2 = "** Created: %s\n"
+    const char *hdr2 = "** Created: %s\n"
 		 "**      by: The Qt MOC ($Id: qt/src/moc/moc.y   2.3.2   edited 2001-10-17 $)\n**\n";
-    char *hdr3 = "** WARNING! All changes made in this file will be lost!\n";
-    char *hdr4 = "*****************************************************************************/\n\n";
+    const char *hdr3 = "** WARNING! All changes made in this file will be lost!\n";
+    const char *hdr4 = "*****************************************************************************/\n\n";
     int   i;
 
     if ( skipClass )				// don't generate for class
