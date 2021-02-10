@@ -42,7 +42,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 option(ENABLE_XFT "Enable support for Anti-Aliased fonts." ON)
 option(ENABLE_SESSION_MANAGEMENT "Support X Session Management, links in -lSM -lICE" ON)
-option(ENABLE_THREAD_SUPPORT "Compile with Threading Support" ON)
+option(ENABLE_THREAD_SUPPORT "Compile with Threading Support" OFF)
 option(ENABLE_OPENGL "Compile OpenGL module" ON)
 option(SYSTEM_ZLIB "Use a zlib from the operating system" ON)
 option(SYSTEM_LIBPNG "Use libpng from the operating system." ON)
