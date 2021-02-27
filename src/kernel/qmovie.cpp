@@ -217,6 +217,7 @@ QMovieFilePrivate::QMovieFilePrivate(QDataSource* src, QMovie* movie, int bufsiz
     that(movie),
     buf_size(bufsize)
 {
+    dirty_cache = FALSE;
     frametimer = new QTimer(this);
     pump = src ? new QDataPump(src, this) : 0;
     QObject::connect(frametimer, SIGNAL(timeout()), this, SLOT(refresh()));
