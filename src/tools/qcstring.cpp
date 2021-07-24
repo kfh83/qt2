@@ -618,7 +618,7 @@ QCString &QCString::sprintf( const char *format, ... )
     va_start( ap, format );
     if ( size() < 256 )
 	QByteArray::resize( 256 );		// make string big enough
-    vsprintf( data(), format, ap );
+    vsnprintf( data(), size(), format, ap );
     resize( qstrlen(data()) + 1 );		// truncate
     va_end( ap );
     return *this;

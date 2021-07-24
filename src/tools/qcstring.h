@@ -278,7 +278,7 @@ inline bool QCString::isEmpty() const
 { return data() == 0 || *data() == '\0'; }
 
 inline uint QCString::length() const
-{ return qstrlen( data() ); }
+{ return strnlen( data(), size() ); }
 
 inline bool QCString::truncate( uint pos )
 { return resize(pos+1); }
