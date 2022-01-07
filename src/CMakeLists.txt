@@ -68,10 +68,10 @@ target_link_libraries(Qt2
 		${FREETYPE_LIBRARIES}
 		${FONTCONFIG_LDFLAGS}
 		${FONTCONFIG_LIBRARIES}
-        ${X11_LIBRARIES}
         ${JPEG_LIBRARIES}
         $<$<BOOL:XFT_FOUND>:Xft::Xft>
         $<$<BOOL:MNG_FOUND>:MNG::MNG>
+        X11::X11 X11::Xmu
         GLUT::GLUT
         OpenGL::GL
         PNG::PNG
